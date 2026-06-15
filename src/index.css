@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2A3040 #0A0E17;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0A0E17;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2A3040;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3A4050;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 245, 212, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-cyber-card/60 backdrop-blur-xl border border-cyber-border/50 rounded-xl;
+  }
+
+  .neon-text-cyan {
+    text-shadow: 0 0 7px #00F5D4, 0 0 10px #00F5D4, 0 0 21px #00F5D4;
+  }
+
+  .neon-text-pink {
+    text-shadow: 0 0 7px #F72585, 0 0 10px #F72585, 0 0 21px #F72585;
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 7px #7B2FF7, 0 0 10px #7B2FF7, 0 0 21px #7B2FF7;
+  }
+
+  .neon-text-gold {
+    text-shadow: 0 0 7px #FFC300, 0 0 10px #FFC300, 0 0 21px #FFC300;
+  }
+
+  .neon-border-cyan {
+    box-shadow: 0 0 5px #00F5D4, inset 0 0 5px rgba(0, 245, 212, 0.1);
+  }
+
+  .neon-border-pink {
+    box-shadow: 0 0 5px #F72585, inset 0 0 5px rgba(247, 37, 133, 0.1);
+  }
+
+  .game-input {
+    @apply bg-cyber-surface/80 border-2 border-neon-cyan/50 rounded-lg px-4 py-3 text-lg text-white font-noto
+    focus:border-neon-cyan focus:outline-none focus:neon-border-cyan
+    placeholder:text-gray-500 transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan to-cyan-300;
+  }
+
+  .text-gradient-pink {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-pink to-pink-300;
+  }
+
+  .text-gradient-neon {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-pink;
+  }
+}
